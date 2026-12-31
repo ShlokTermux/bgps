@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>BGPS Player</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="title-group">
+        <h1>BGPS Player</h1>
+        <p class="folder-path" id="folderPath">Checking SAF folder…</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="pickFolderBtn" type="button" title="Choose BGPS Folder" aria-label="Choose BGPS Folder">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="rescanBtn" type="button" title="Rescan BGPS folder" aria-label="Rescan BGPS folder">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <polyline points="21 3 21 9 15 9" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="now-playing" aria-live="polite">
+      <div class="status-row">
+        <span class="mode-badge" id="modeBadge">Random Mode</span>
+        <span class="track-count" id="trackCount">0 MP3s</span>
+      </div>
+
+      <h2 class="track-title" id="trackTitle">BGPS Player Ready</h2>
+      <p class="status-note" id="statusNote">Tap Grant BGPS Folder Access once to select your BGPS folder.</p>
+
+      <div class="progress-wrap">
+        <input type="range" id="seekBar" min="0" max="100" value="0" step="0.1" aria-label="Playback progress" />
+        <div class="time-row">
+          <span id="currentTime">0:00</span>
+          <span id="totalDuration">0:00</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="ctrl-btn secondary" id="replayBtn" type="button" aria-label="Restart track" title="Restart track">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="19 20 9 12 19 4 19 20" />
+            <line x1="5" y1="19" x2="5" y2="5" />
+          </svg>
+        </button>
+
+        <button class="ctrl-btn primary" id="playPauseBtn" type="button" aria-label="Play" title="Play / Pause">
+          <svg id="playIcon" viewBox="0 0 24 24" width="30" height="30" fill="currentColor">
+            <polygon points="6 4 20 12 6 20 6 4" />
+          </svg>
+          <svg id="pauseIcon" viewBox="0 0 24 24" width="30" height="30" fill="currentColor" hidden>
+            <rect x="6" y="4" width="4" height="16" rx="1" />
+            <rect x="14" y="4" width="4" height="16" rx="1" />
+          </svg>
+        </button>
+
+        <button class="ctrl-btn secondary" id="randomNextBtn" type="button" aria-label="Play random next" title="Play random next">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 3 21 3 21 8" />
+            <line x1="4" y1="20" x2="21" y2="3" />
+            <polyline points="21 16 21 21 16 21" />
+            <line x1="15" y1="15" x2="21" y2="21" />
+            <line x1="4" y1="4" x2="9" y2="9" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <div class="saf-banner" id="safBanner" hidden>
+      <button class="saf-btn" id="safGrantBtn" type="button">Grant BGPS Folder Access</button>
+      <p class="saf-hint">One-time Android 14 SAF setup: choose your <strong>BGPS</strong> folder and tap <strong>Use this folder</strong>. Saved across restarts.</p>
+    </div>
+
+    <section class="playlist-section">
+      <div class="playlist-header">
+        <span>Files in BGPS</span>
+        <span class="tap-hint">Tap any file to play</span>
+      </div>
+      <ul class="track-list" id="trackList"></ul>
+      <div class="empty-state" id="emptyState" hidden>
+        No MP3 files found yet.
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
